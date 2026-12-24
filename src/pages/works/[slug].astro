@@ -89,6 +89,7 @@ function getVideoEmbedUrl(link: string | undefined): string | null {
   return null;
 }
 const videoEmbedUrl = getVideoEmbedUrl(project.videoLink);
+const getImageVideoEmbedUrl = (index: number) => getVideoEmbedUrl(project.imageVideos?.[index]);
 const hasVideo = !!videoEmbedUrl || !!(project.videos && project.videos.length > 0);
 const metronomeAudioSrc = isMetronome ? (project.audio || '/audio/metronome_test.1.mp3') : '';
 const showContentImages = project.images.length >= 2 || (hasVideo && project.images.length >= 1);
@@ -195,14 +196,28 @@ const ogImage = project.heroImage || project.images[0] || '/images/og-image.jpg'
                       )}
                    </div>
                    <div class="flex-1 w-full relative">
-                      <img 
-                        src={img} 
-                        class="w-full scroll-reveal-color md:grayscale md:hover:grayscale-0 transition-all duration-500 cursor-zoom-in" 
-                        alt={`Series Variation ${i+1}`}
-                        loading="lazy"
-                        onclick={`handleImageClick(event, '${img}')`}
-                      />
-                      {project.watermarkedImages?.includes(img) && <Watermark />}
+                      {getImageVideoEmbedUrl(i) ? (
+                        <div class="relative w-full aspect-video bg-gray-900 overflow-hidden rounded-lg border border-white/10">
+                          <iframe
+                            src={getImageVideoEmbedUrl(i)!}
+                            class="w-full h-full"
+                            title={project.imageTitles?.[i] ? `Video: ${project.imageTitles[i]}` : `Video ${i+1}`}
+                            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                            allowfullscreen
+                          />
+                        </div>
+                      ) : (
+                        <>
+                          <img 
+                            src={img} 
+                            class="w-full scroll-reveal-color md:grayscale md:hover:grayscale-0 transition-all duration-500 cursor-zoom-in" 
+                            alt={`Series Variation ${i+1}`}
+                            loading="lazy"
+                            onclick={`handleImageClick(event, '${img}')`}
+                          />
+                          {project.watermarkedImages?.includes(img) && <Watermark />}
+                        </>
+                      )}
                    </div>
                </div>
              ) : (
@@ -219,14 +234,28 @@ const ogImage = project.heroImage || project.images[0] || '/images/og-image.jpg'
                       )}
                    </div>
                    <div class="flex-1 w-full relative">
-                      <img 
-                        src={img} 
-                        class="w-full scroll-reveal-color md:grayscale md:hover:grayscale-0 transition-all duration-500 cursor-zoom-in" 
-                        alt={`Series Variation ${i+1}`}
-                        loading="lazy"
-                        onclick={`handleImageClick(event, '${img}')`}
-                      />
-                      {project.watermarkedImages?.includes(img) && <Watermark />}
+                      {getImageVideoEmbedUrl(i) ? (
+                        <div class="relative w-full aspect-video bg-gray-900 overflow-hidden rounded-lg border border-white/10">
+                          <iframe
+                            src={getImageVideoEmbedUrl(i)!}
+                            class="w-full h-full"
+                            title={project.imageTitles?.[i] ? `Video: ${project.imageTitles[i]}` : `Video ${i+1}`}
+                            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                            allowfullscreen
+                          />
+                        </div>
+                      ) : (
+                        <>
+                          <img 
+                            src={img} 
+                            class="w-full scroll-reveal-color md:grayscale md:hover:grayscale-0 transition-all duration-500 cursor-zoom-in" 
+                            alt={`Series Variation ${i+1}`}
+                            loading="lazy"
+                            onclick={`handleImageClick(event, '${img}')`}
+                          />
+                          {project.watermarkedImages?.includes(img) && <Watermark />}
+                        </>
+                      )}
                    </div>
                </div>
              )

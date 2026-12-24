@@ -26,6 +26,8 @@ export interface Project {
   isSeries?: boolean;
   imageTitles?: string[];
   imageDescriptions?: string[];
+  /** Optional YouTube/Vimeo URLs aligned with `images` (empty string = still image). */
+  imageVideos?: string[];
   contextImage?: string;
   contextCaption?: string;
   watermarkedImages?: string[];
@@ -341,7 +343,7 @@ export const projects: Project[] = [
   weight: 'Variable',
   note: 'Delicate packing',
   isSeries: true,
-  heroImage: '/images/Spheroids-Previs1.jpg',
+  heroImage: '/images/neighbors_install.1.jpg',
   quote: 'Tactile astronomy.',
   description: 'This project presents a series of tactile reliefs created from scientific data of cosmic objects and phenomena, marking a compelling intersection of scientific rigor and artistic translation. It fundamentally recalibrates our relationship with the universe by transforming remote, abstract data into tangible, touchable sculptures. The work invites a haptic engagement—a direct connection through touch—with phenomena previously confined to sight or conceptual understanding. Here, you can run your fingers over the actual craters of the Moon and the surface of Mars, their topographies recreated from remote sensing data. You are also invited to explore physical interpretations of events and structures that have no solid surface: the warped spacetime around a black hole, the vast density of the Milky Way, and the fleeting, dynamic form of a solar flare. This act collapses immense astronomical distance into personal, intimate proximity. By bypassing purely intellectual or visual perception, the work fosters an embodied cognition, constructing a deeply personal and immediate connection to the cosmos rooted in our most grounding sense.',
   description2: 'The work situates itself within a contemporary lineage of art that leverages scientific data to evoke a new kind of technological sublime—an experience of awe mediated not by a vast landscape, but by the elegant translation of complex information into physical form. This project is a natural culmination of artist Todd Margolis\'s career-long exploration of making the invisible visible and the digital tangible. Drawing on decades of experience in 3D fabrication and designing immersive virtual reality systems—translating scientific data into experiential environments—Margolis now inverts his process. Instead of creating virtual worlds from data, he materializes data into real-world artifacts that we can hold and feel. Echoing ancient reliefs that embedded narratives in stone, these sculptures embed the discoveries of 21st-century science into their very texture. They transform scientific data from abstract information into a palpable presence, creating a bridge between the unseen forces of the universe and our most direct, human sense of touch.',
@@ -368,7 +370,14 @@ export const projects: Project[] = [
   'Sculptural interpretation of solar flares and surface activity, solidified in cast material.',
   'Physical visualization of an event horizon, giving form to the invisible pull of a black hole.'
   ],
-  watermarkedImages: ['/images/Spheroids-Previs1.jpg', '/images/Flats-Previs_1.jpg', '/images/Mars-Previs_1..jpg', '/images/MilkyWay-Previs_1.jpg', '/images/Moon-Previs_1.jpg', '/images/Sun-Previs_1.jpg', '/images/BlackHole-Previs_1.jpg'],
+  imageVideos: [
+  'https://youtu.be/aV-IENWAP44',
+  '',
+  'https://youtu.be/fRlSpEXTgqI',
+  '',
+  ''
+  ],
+  watermarkedImages: ['/images/Flats-Previs_1.jpg', '/images/MilkyWay-Previs_1.jpg', '/images/Sun-Previs_1.jpg', '/images/BlackHole-Previs_1.jpg'],
   related: ['3d-horizons', 'moon-lust', 'promotional-consideration'],
   website: 'https://observables.art'
   },
